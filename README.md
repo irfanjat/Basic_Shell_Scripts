@@ -1,41 +1,73 @@
-# My Bash Scripts Collection 🚀
+# Basic Shell Scripts
 
-A personal repository for my automation, customization, and utility scripts.
+A small collection of Bash practice scripts created while learning shell scripting basics. Each script is standalone and focuses on a simple concept such as loops, conditionals, user input, or calling external commands.
 
-## 📂 Scripts Overview
+## Repository Contents
 
-| File | Description |
-| :--- | :--- |
-| `change-wallpaper.sh` | Rotates or sets the desktop background. |
-| `customize-desktop.sh` | Applies custom UI themes, icons, or layouts. |
-| `eldering.sh` | Utility/Automation related to Elden Ring (e.g., save backups). |
-| `for.sh` | Template or helper for loop-based operations. |
-| `getrichquick.sh` | A fun script or financial tracker. |
-| `hiirfan.sh` | Greeting or personalized notification script. |
-| `pushups.sh` | Fitness tracker to log or remind me about daily pushups. |
-| `for_weather.sh` | Showing the accurate weather details of cities. |
-| `for_internet_down.sh` | Showing the details of intenert is running or not |
+| Script | Purpose | Notes |
+| --- | --- | --- |
+| `eldering.sh` | Small number-guessing game with an Elden Ring theme. | Prompts for `0` or `1`. |
+| `for.sh` | Simple `for` loop example. | Prints a fixed coffee-count message. |
+| `for_internet_down.sh` | Checks whether a host responds to ping. | Prompts for a host/domain and runs until it is reachable. |
+| `for_weather.sh` | Fetches weather summaries from `wttr.in`. | Reads city names from `cities.txt` (one per line) in the current directory. |
+| `getrichquick.sh` | Interactive " millionaire age" demo using random numbers. | Prompts for name and age. |
+| `hiirfan.sh` | Basic script that prints a short sequence of messages. | No input required. |
+| `pushups.sh` | Loop example that counts from 1 to 100. | Prints a pushup counter message. |
 
-## ⚙️ How to Use
+## Prerequisites
 
-1. **Clone the repo:**
-   ```bash
-   git clone [https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git](https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git)
-   cd YOUR_REPO_NAME
-Make scripts executable:
+- Bash (`bash`)
+- `ping` (for `for_internet_down.sh`)
+- `curl` and internet access (for `for_weather.sh`)
+- A `cities.txt` file when using `for_weather.sh`, for example:
 
-Bash
+```text
+karachi
+lahore
+islamabad
+```
 
+## Usage
+
+Make scripts executable (optional) and run them from this directory:
+
+```bash
 chmod +x *.sh
-Run a script:
 
-Bash
-
+./hiirfan.sh
 ./pushups.sh
-🛠️ Installation (Optional)
-To run these scripts from anywhere without typing the path, add this directory to your .bashrc or .zshrc:
+./getrichquick.sh
+./eldering.sh
+./for_internet_down.sh
+./for_weather.sh
+```
 
-Bash
+Notes:
+- `for_internet_down.sh` keeps checking every 2 seconds until the target responds.
+- `for_weather.sh` expects `cities.txt` in the same directory.
 
-export PATH="$HOME/path/to/this/folder:$PATH"
-Last updated: 2025
+## Script Flow (example: `for_internet_down.sh`)
+
+```mermaid
+flowchart TD
+    A[Start] --> B[Prompt for target host]
+    B --> C{Ping target}
+    C -->|Reachable| D[Print success and exit]
+    C -->|Not reachable| E[Print status message]
+    E --> F[Wait 2 seconds]
+    F --> C
+```
+
+## Structure
+
+```text
+Basic_Shell_Scripts/
+├── README.md
+├── eldering.sh
+├── for.sh
+├── for_internet_down.sh
+├── for_weather.sh
+├── getrichquick.sh
+├── hiirfan.sh
+└── pushups.sh
+```

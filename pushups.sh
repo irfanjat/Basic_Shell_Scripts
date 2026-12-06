@@ -1,9 +1,9 @@
 #!/bin/bash
 
-X=1
+x=1
 
-while [[ $X  -le 100 ]]
-do 
+while [[ $x -le 100 ]]
+do
   echo "hey i just did $x pushups"
-  (( X ++ ))
+  ((x++))
 done
